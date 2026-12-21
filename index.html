@@ -155,7 +155,7 @@ input[type=range]{accent-color:var(--gold);width:76px;vertical-align:middle}
 #stage.parallax #scene{transition:transform .18s ease-out}
 #water.surge{filter:brightness(1.35)}
 .card h2 button{float:right;background:none;border:1px solid var(--line);color:var(--mut);border-radius:6px;font-size:11px;padding:1px 7px;letter-spacing:0}
-@media(max-height:500px) and (orientation:landscape){#startLantern{display:none}.panel p{font-size:12px;line-height:1.3}.diff{padding:5px}.big{padding:8px 18px}#journal{max-height:44px}#progress span{font-size:8px}.card{padding:4px 7px}#inv{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}.item{flex:0 0 auto}}
+@media(max-height:500px) and (orientation:landscape){.pill>span:last-child{display:none}.pill>span,.pill button{font-size:10px;padding:2px 5px}header{gap:4px}#startLantern{display:none}.panel p{font-size:12px;line-height:1.3}.diff{padding:5px}.big{padding:8px 18px}#journal{max-height:44px}#progress span{font-size:8px}.card{padding:4px 7px}#inv{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}.item{flex:0 0 auto}}
 @media(prefers-reduced-motion:reduce){#scene{transition:none}#dust i,.shake,.burst{animation:none}.hot::after,#timer.low,.spin,.spin-rev,.spin-fast,.sway,.bob,.flame,.glowpulse,.swing,.crankturn,.rain,.bubble,#water::before,#water::after,.keeperEye,.coathem,.lanternsway,.catear,.catstretch,.reflect,.keeperbob,.keeperarm,.scarf,.cateye,.cattail{animation:none}}
 @media(max-height:500px){.overlay{padding:4px}.panel{padding:6px 12px}.panel h2{font-size:20px}.panel p{font-size:11.5px;line-height:1.25;margin:3px 0}#langBtn2{min-height:38px;padding:7px 12px;margin:2px}.diff{min-height:40px;padding:5px 9px}.big{min-height:48px}}
 </style></head><body>
@@ -168,7 +168,7 @@ input[type=range]{accent-color:var(--gold);width:76px;vertical-align:middle}
 <div id="scene"></div><div id="dust" aria-hidden="true"></div><div id="lampGlow"></div><div id="water"></div><div id="vignette"></div>
 <div id="roomName"><b id="roomTitle">ARCHIVE</b><small id="roomSub"></small></div>
 <div id="hotspots"></div>
-<div class="overlay" id="startOv"><div class="panel">
+<div class="overlay" id="startOv"><div class="panel" style="position:relative"><button id="langBtn2" aria-label="Language / Bahasa" style="position:absolute;top:8px;right:8px;padding:6px 10px;border-radius:999px">🌐 ID</button>
 <div id="startLantern" aria-hidden="true"></div><h2>The Last Lantern Archive</h2>
 <p>Storm surge has sealed the lighthouse archive. Water climbs the stairs behind you.
 Chain the clues across <b>four rooms</b> — light, time, alchemy, seal — and pull the
@@ -219,7 +219,7 @@ function applyStatic(){document.documentElement.lang=LANG;
  $("#journalToggle").textContent=tr($("#journal").style.display==="none"?"show":"hide");
  $("#bestLine").textContent=bestScore()?tr("Best score saved on this device:")+" "+bestScore():"";
  $("#langBtn").textContent="🌐 "+LANG.toUpperCase();
- const l2=$("#langBtn2");if(l2)l2.textContent=LANG==="id"?"🌐 Bahasa: Indonesia — tap for English":"🌐 Language: English — ketuk untuk Indonesia";
+ const l2=$("#langBtn2");if(l2)l2.textContent="🌐 "+LANG.toUpperCase();
  renderRooms()}
 function renderRooms(){$("#rooms").innerHTML=ROOMS.map((r,i)=>`<button data-room="${r[0]}" class="${S&&S.room===r[0]?"on":""}">${tr(r[1])}<small>${tr("key")} ${i+1} · ${tr(r[2])}</small></button>`).join("");
  document.querySelectorAll("#rooms button").forEach(b=>b.onclick=()=>goRoom(b.dataset.room))}
